@@ -1,0 +1,121 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/cb792c0850.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title>Search Results for "{{ query }}"</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <style>
+        .container {
+            margin-top: 20px;
+        }
+
+        .table {
+            width: 100%;
+            margin-bottom: 1rem;
+            color: #212529;
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            vertical-align: top;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .table thead th {
+            vertical-align: bottom;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        {% if query %}
+            <h1>Search Results for "{{ query }}"</h1>
+
+            <div class="container mt-4">
+                <h2>User Profiles</h2>
+                <table class="table">
+                    <tbody>
+                        {% if user_results %}
+                            {% for profile in user_results %}
+                                <tr>
+                                    <td>
+                                        <h4>
+                                            <strong>
+                                                <a href="{% url 'profile' username=profile.user.username %}">
+                                                    @{{ profile.user.username }}
+                                                </a>
+                                            </strong>
+                                        </h4>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td>No users found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="container mt-4">
+                <h2>Posts</h2>
+                {% if post_results %}
+                    {% for post in post_results %}
+                        <div class="post-card mb-3">
+                            <img src="{{ post.image.url }}" class="post-image mb-2">
+                            <p>{{ post.caption }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No posts found.</p>
+                {% endif %}
+            </div>
+
+        {% else %}
+            <h1>Please enter a search term.</h1>
+        {% endif %}
+    </div>
+
+    <script src="{% static 'js/app.js'%}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

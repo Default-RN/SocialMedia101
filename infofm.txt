@@ -1,0 +1,4 @@
+1. pip install django then django-admin startproject socialmedia.
+2.py manage.py userauth.
+3.py manage.py makemigrations then py manage.py migrate.
+4.Username for this project is sockid and password is sockid_wins
